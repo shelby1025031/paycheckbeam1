@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import HowToReadPayStub from "@/components/BlogPosts/HowToReadPayStub";
 import HowToCalculateOvertimePay from "@/components/BlogPosts/HowToCalculateOvertimePay";
 import SalaryToHourlyCalculator from "@/components/BlogPosts/SalaryToHourlyCalculator";
+import BonusTaxCalculator from "@/components/BlogPosts/BonusTaxCalculator";
 
 export interface BlogPostMeta {
   slug: string;
@@ -73,6 +74,17 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     dateModified: "2026-12-07",
     readMinutes: 13,
     component: SalaryToHourlyCalculator,
+  },
+  {
+    slug: "bonus-tax-calculator",
+    title: "Bonus Tax Calculator (2026): How Much Tax Is Taken Out of a Bonus",
+    description:
+      "Calculate the tax withheld from a bonus in 2026: flat 22% federal withholding, Social Security and Medicare, California and New York state rates, worked $5,000 and $10,000 examples, and why the 22% is not your final tax.",
+    date: "December 19, 2026",
+    datePublished: "2026-12-19",
+    dateModified: "2026-12-19",
+    readMinutes: 12,
+    component: BonusTaxCalculator,
   },
 ];
 
