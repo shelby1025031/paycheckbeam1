@@ -3,6 +3,7 @@ import HowToReadPayStub from "@/components/BlogPosts/HowToReadPayStub";
 import HowToCalculateOvertimePay from "@/components/BlogPosts/HowToCalculateOvertimePay";
 import SalaryToHourlyCalculator from "@/components/BlogPosts/SalaryToHourlyCalculator";
 import BonusTaxCalculator from "@/components/BlogPosts/BonusTaxCalculator";
+import TaxBrackets2027 from "@/components/BlogPosts/TaxBrackets2027";
 
 export interface BlogPostMeta {
   slug: string;
@@ -85,6 +86,17 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     dateModified: "2026-12-19",
     readMinutes: 12,
     component: BonusTaxCalculator,
+  },
+  {
+    slug: "2027-tax-brackets",
+    title: "2027 Tax Brackets: Federal Rates & Standard Deduction",
+    description:
+      "2027 tax brackets: seven federal rates from 10% to 37%, standard deduction $16,600 single and $33,200 joint, plus what changes in your paycheck.",
+    date: "December 25, 2026",
+    datePublished: "2026-12-25",
+    dateModified: "2026-12-25",
+    readMinutes: 11,
+    component: TaxBrackets2027,
   },
 ];
 
