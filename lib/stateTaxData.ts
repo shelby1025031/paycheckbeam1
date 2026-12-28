@@ -1903,21 +1903,6 @@ const FEDERAL_DEDUCTION_RULES: StateDeductionRules = {
   k401Excluded: true,
   sec125Excluded: true,
   hsaExcluded: true,
-  "maryland-paycheck-calculator": [
-    {
-      id: "md-famli",
-      label: "MD Family & Medical Leave (FAMLI)",
-      ratePct: 0.45,
-      wageCap: 192300,
-      contributionCap: null,
-      weeklyCap: null,
-      base: "gross",
-      sourceUrl: "https://paidleave.maryland.gov/employers/make-contributions/",
-      sourceNote:
-        "Verified 21 Dec 2026: MD Labor FAMLI contributions begin 1 Jan 2027 - total 0.9% of wages up to the Social Security cap ($192,300), employers may withhold up to half (0.45%) from employees. Benefits start Jan 2028.",
-      note: "Maximum employee share — your employer may cover part of it.",
-    },
-  ],
 };
 
 /**
@@ -2068,6 +2053,21 @@ export const STATE_INSURANCE_PROGRAMS: Record<
       sourceUrl: "https://www.edd.ca.gov/Payroll_Taxes/Rates_and_Withholding.htm",
       sourceNote:
         "Verified 21 Dec 2026: EDD 2027 SDI rate 1.4% (up from 1.3% in 2026), no wage ceiling (SB 951). Covers disability + Paid Family Leave. SDI wages exclude Section 125 items but include 401(k) deferrals and HSA contributions.",
+    },
+  ],
+  "maryland-paycheck-calculator": [
+    {
+      id: "md-famli",
+      label: "MD Family & Medical Leave (FAMLI)",
+      ratePct: 0.45,
+      wageCap: 192300,
+      contributionCap: null,
+      weeklyCap: null,
+      base: "gross",
+      sourceUrl: "https://paidleave.maryland.gov/employers/make-contributions/",
+      sourceNote:
+        "Verified 21 Dec 2026: MD Labor FAMLI contributions begin 1 Jan 2027 - total 0.9% of wages up to the Social Security cap ($192,300), employers may withhold up to half (0.45%) from employees. Benefits start Jan 2028.",
+      note: "Maximum employee share — your employer may cover part of it.",
     },
   ],
   "new-york-paycheck-calculator": [
