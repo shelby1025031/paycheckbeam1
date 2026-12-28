@@ -5,8 +5,8 @@ import FaqAccordion from "@/components/FaqAccordion";
 import TrustStrip from "@/components/TrustStrip";
 import { VERIFIED_STATE_COUNT, TODO_STATE_COUNT } from "@/lib/stateTaxData";
 import {
-  FEDERAL_BRACKETS_2026,
-  STANDARD_DEDUCTION_2026,
+  FEDERAL_BRACKETS_2027,
+  STANDARD_DEDUCTION_2027,
 } from "@/lib/paycheckCalc";
 
 function BracketTable({
@@ -16,7 +16,7 @@ function BracketTable({
   status: "single" | "marriedFilingJointly";
   title: string;
 }) {
-  const brackets = FEDERAL_BRACKETS_2026[status];
+  const brackets = FEDERAL_BRACKETS_2027[status];
   let prev = 0;
   return (
     <div>
@@ -24,7 +24,7 @@ function BracketTable({
       <div className="mt-3 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
         <table className="w-full text-sm">
           <caption className="sr-only">
-            2026 federal income tax brackets, {title}
+            2027 federal income tax brackets, {title}
           </caption>
           <thead>
             <tr className="border-b border-slate-200 bg-slate-50 text-left">
@@ -83,7 +83,7 @@ function CheckIcon({ className }: { className?: string }) {
 const FAQS = [
   {
     q: "How accurate is this paycheck calculator?",
-    a: "Federal withholding follows the IRS Publication 15-T (2026) percentage method with a standard W-4, and reproduces the IRS examples exactly. State withholding uses verified 2026 state rates where available. Your real paycheck can still differ by a few dollars because of your full W-4 elections, employer payroll timing, and local taxes — treat the result as a planning estimate, not a pay stub.",
+    a: "Federal withholding follows the IRS Publication 15-T (2027) percentage method with a standard W-4, and reproduces the IRS examples exactly. State withholding uses verified 2027 state rates where available. Your real paycheck can still differ by a few dollars because of your full W-4 elections, employer payroll timing, and local taxes — treat the result as a planning estimate, not a pay stub.",
   },
   {
     q: "Does 401(k) lower my Social Security and Medicare tax?",
@@ -91,7 +91,7 @@ const FAQS = [
   },
   {
     q: "What is California SDI, and why does it lower my take-home pay?",
-    a: "California's State Disability Insurance is a mandatory 1.3% payroll deduction in 2026 with no wage ceiling — $975 a year on a $75,000 salary. It is separate from California income tax and funds disability and Paid Family Leave benefits. Other states have their own versions (New York Paid Family Leave, New Jersey TDI and Family Leave, Washington PFML, and more) — the calculator deducts each program it has verified from an official state source, as its own line in your results.",
+    a: "California's State Disability Insurance is a mandatory 1.4% payroll deduction in 2027 with no wage ceiling — $1,050 a year on a $75,000 salary. It is separate from California income tax and funds disability and Paid Family Leave benefits. Other states have their own versions (New York Paid Family Leave, New Jersey TDI and Family Leave, Washington PFML, and more) — the calculator deducts each program it has verified from an official state source, as its own line in your results.",
   },
   {
     q: "Does the calculator include overtime?",
@@ -99,11 +99,11 @@ const FAQS = [
   },
   {
     q: "Why is my state estimate missing for some states?",
-    a: "It isn't — every state and DC now has a verified 2026 estimate, built from the Tax Foundation's 2026 tables and cross-checked against a second source. The estimate is based on annual-liability brackets rather than your employer's exact withholding table, and it excludes local (city/county) taxes, so your real paycheck can still differ by a few dollars.",
+    a: "It isn't — every state and DC now has a verified 2027 estimate, built from the Tax Foundation's 2027 tables and cross-checked against a second source. The estimate is based on annual-liability brackets rather than your employer's exact withholding table, and it excludes local (city/county) taxes, so your real paycheck can still differ by a few dollars.",
   },
   {
     q: "Which states have no income tax?",
-    a: "Nine states tax no wage income in 2026: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming. If you work in one of them, your state withholding line is $0.",
+    a: "Nine states tax no wage income in 2027: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming. If you work in one of them, your state withholding line is $0.",
   },
   {
     q: "Is my salary data stored anywhere?",
@@ -126,7 +126,7 @@ const STEPS = [
   {
     n: "2",
     t: "Subtract what isn't taxed",
-    d: "Pre-tax 401(k), health and other deductions come off first — using each state's own rules for what counts (Pennsylvania taxes 401(k) contributions, New Jersey taxes Section 125 items, California taxes HSAs) — then the 2026 standard deduction ($16,100 single, $32,200 married filing jointly, $24,150 head of household).",
+    d: "Pre-tax 401(k), health and other deductions come off first — using each state's own rules for what counts (Pennsylvania taxes 401(k) contributions, New Jersey taxes Section 125 items, California taxes HSAs) — then the 2027 standard deduction ($16,600 single, $33,200 married filing jointly, $24,925 head of household).",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
         <circle cx="12" cy="12" r="9" />
@@ -136,8 +136,8 @@ const STEPS = [
   },
   {
     n: "3",
-    t: "Apply the 2026 brackets",
-    d: "The remainder runs through the graduated federal brackets (10%–37%), Social Security at 6.2% up to $184,500, Medicare at 1.45% plus 0.9% over $200,000 for every filing status, your state tax, and state payroll programs like California SDI — then back down to one paycheck.",
+    t: "Apply the 2027 brackets",
+    d: "The remainder runs through the graduated federal brackets (10%–37%), Social Security at 6.2% up to $192,300, Medicare at 1.45% plus 0.9% over $200,000 for every filing status, your state tax, and state payroll programs like California SDI — then back down to one paycheck.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
         <path d="M3 3v18h18" />
@@ -156,14 +156,14 @@ export default function Home() {
         <div className="bg-hero-dots pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl px-4 pb-28 pt-12 sm:px-6 sm:pt-16">
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-beam-300">
-            2026 · IRS Pub 15-T tables
+            2027 · IRS Pub 15-T tables
           </p>
           <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl">
             See your real{" "}
             <span className="text-beam-300">take-home pay</span>
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-300">
-            Enter your pay and state. We apply the official 2026 federal
+            Enter your pay and state. We apply the official 2027 federal
             withholding tables, Social Security, Medicare, and your state&apos;s
             income tax — and show your estimated take-home pay, per
             paycheck and per year.
@@ -205,8 +205,8 @@ export default function Home() {
         <TrustStrip />
         <p className="mt-4 text-center text-sm text-slate-500">
           {TODO_STATE_COUNT > 0
-            ? `${VERIFIED_STATE_COUNT} states with verified 2026 rates, ${TODO_STATE_COUNT} more being verified against official sources.`
-            : `All 50 states + DC with verified 2026 rates.`}
+            ? `${VERIFIED_STATE_COUNT} states with verified 2027 rates, ${TODO_STATE_COUNT} more being verified against official sources.`
+            : `All 50 states + DC with verified 2027 rates.`}
         </p>
       </div>
 
@@ -240,13 +240,13 @@ export default function Home() {
       {/* Federal brackets — white */}
       <section>
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <Eyebrow>2026 federal tables</Eyebrow>
+          <Eyebrow>2027 federal tables</Eyebrow>
           <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-            2026 federal tax brackets
+            2027 federal tax brackets
           </h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-slate-600">
-            These are the official 2026 brackets from IRS Revenue Procedure
-            2025-32. They apply to <em>taxable</em> income — what is left after
+            These are the official 2027 brackets from IRS Revenue Procedure
+            2026-35. They apply to <em>taxable</em> income — what is left after
             the standard deduction — not to your gross salary. Only the dollars
             inside each bracket are taxed at that bracket&apos;s rate.
           </p>
@@ -255,11 +255,11 @@ export default function Home() {
             <BracketTable status="marriedFilingJointly" title="Married filing jointly" />
           </div>
           <p className="mt-5 text-sm text-slate-500">
-            Standard deduction 2026: single ${STANDARD_DEDUCTION_2026.single.toLocaleString()} ·{" "}
+            Standard deduction 2027: single ${STANDARD_DEDUCTION_2027.single.toLocaleString()} ·{" "}
             married filing jointly $
-            {STANDARD_DEDUCTION_2026.marriedFilingJointly.toLocaleString()} · head of
-            household ${STANDARD_DEDUCTION_2026.headOfHousehold.toLocaleString()}.
-            Source: IRS Rev. Proc. 2025-32.
+            {STANDARD_DEDUCTION_2027.marriedFilingJointly.toLocaleString()} · head of
+            household ${STANDARD_DEDUCTION_2027.headOfHousehold.toLocaleString()}.
+            Source: IRS Rev. Proc. 2026-35.
           </p>
         </div>
       </section>
@@ -273,7 +273,7 @@ export default function Home() {
           </h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-slate-600">
             State income tax is the biggest reason two identical salaries take home
-            different pay. Pick your state for its 2026 rate, withholding notes,
+            different pay. Pick your state for its 2027 rate, withholding notes,
             and a calculator set to that state.
           </p>
           <div className="mt-8">

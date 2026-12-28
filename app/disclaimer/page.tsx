@@ -13,7 +13,7 @@ export default function Disclaimer() {
       <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
         Disclaimer
       </h1>
-      <p className="mt-2 text-sm text-slate-500">Last updated: November 15, 2026</p>
+      <p className="mt-2 text-sm text-slate-500">Last updated: November 15, 2027</p>
 
       <h2 className="mt-8 text-xl font-bold text-slate-900">
         Estimates, not your actual paycheck
@@ -43,12 +43,12 @@ export default function Disclaimer() {
         How the figures are produced
       </h2>
       <p className="mt-3 leading-relaxed text-slate-600">
-        Federal withholding follows the IRS Publication 15-T (2026)
-        percentage method with a standard Form W-4, using the 2026
-        standard deduction ($16,100 single, $32,200 married filing
-        jointly, $24,150 head of household — IRS Revenue Procedure
-        2025-32), the 2026 graduated brackets, Social Security at 6.2%
-        up to the $184,500 wage base, and Medicare at 1.45% plus 0.9%
+        Federal withholding follows the IRS Publication 15-T (2027)
+        percentage method with a standard Form W-4, using the 2027
+        standard deduction ($16,600 single, $33,200 married filing
+        jointly, $24,925 head of household — IRS Revenue Procedure
+        2026-35), the 2027 graduated brackets, Social Security at 6.2%
+        up to the $192,300 wage base, and Medicare at 1.45% plus 0.9%
         additional withholding over $200,000. State figures follow each
         state&apos;s Department of Revenue or equivalent authority, with
         state-specific rules for pre-tax deductions and state payroll

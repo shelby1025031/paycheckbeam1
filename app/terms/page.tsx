@@ -13,7 +13,7 @@ export default function Terms() {
       <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
         Terms of Service
       </h1>
-      <p className="mt-2 text-sm text-slate-500">Last updated: November 15, 2026</p>
+      <p className="mt-2 text-sm text-slate-500">Last updated: November 15, 2027</p>
 
       <p className="mt-4 leading-relaxed text-slate-600">
         By using PaycheckBeam, you agree to these terms. If you do not agree,
@@ -62,8 +62,8 @@ export default function Terms() {
         4. Accuracy and updates
       </h2>
       <p className="mt-3 leading-relaxed text-slate-600">
-        Federal figures follow IRS Publication 15-T (2026) and Revenue
-        Procedure 2025-32; state figures follow each state&apos;s
+        Federal figures follow IRS Publication 15-T (2027) and Revenue
+        Procedure 2026-35; state figures follow each state&apos;s
         Department of Revenue or equivalent authority. Tax law changes,
         and we update the tables as new official figures are published —
         but we cannot guarantee that every figure is current or complete

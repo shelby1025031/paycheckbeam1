@@ -731,7 +731,7 @@ function MichiganContent() {
 
       <ExpandableSection
         eyebrow="Withholding · Form MI-W4"
-        title="MI-W4: each exemption is worth $5,900 a year — and no form means zero"
+        title="MI-W4: each exemption is worth $6,100 a year — and no form means zero"
         summary="Michigan's withholding certificate counts exemptions, not allowances. Line 6, the reciprocity line, and the no-form default are inside."
       >
         <Para>
@@ -2185,7 +2185,7 @@ export const BATCH_FAQS: Record<string, FaqItem[]> = {
     },
     {
       q: "How do I fill out the Michigan MI-W4?",
-      a: "Count your exemptions on line 6 of Form MI-W4 — yourself, a spouse with no income, and each dependent — and each exemption is worth $5,900 a year of income shielded from withholding. Line 8b is the reciprocity claim for residents of Illinois, Indiana, Kentucky, Minnesota, Ohio, and Wisconsin. If you never file an MI-W4, your employer withholds as if you claimed zero exemptions.",
+      a: "Count your exemptions on line 6 of Form MI-W4 — yourself, a spouse with no income, and each dependent — and each exemption is worth $6,100 a year of income shielded from withholding. Line 8b is the reciprocity claim for residents of Illinois, Indiana, Kentucky, Minnesota, Ohio, and Wisconsin. If you never file an MI-W4, your employer withholds as if you claimed zero exemptions.",
     },
     {
       q: "What is Detroit's city income tax?",
@@ -2235,7 +2235,7 @@ export const BATCH_FAQS: Record<string, FaqItem[]> = {
     },
     {
       q: "How do I fill out the Illinois IL-W-4?",
-      a: "Count your allowances on Form IL-W-4: line 1 allowances are worth $2,925 a year each, line 2 allowances are worth $1,000 each, and line 3 is any extra flat amount you want withheld each pay period. Complete the form on or before the day you start work. If you do not file a completed and signed IL-W-4, your employer withholds 4.95% on your entire pay, with no allowances at all.",
+      a: "Count your allowances on Form IL-W-4: line 1 allowances are worth $3,025 a year each, line 2 allowances are worth $1,000 each, and line 3 is any extra flat amount you want withheld each pay period. Complete the form on or before the day you start work. If you do not file a completed and signed IL-W-4, your employer withholds 4.95% on your entire pay, with no allowances at all.",
     },
     {
       q: "Does Illinois have a local income tax?",

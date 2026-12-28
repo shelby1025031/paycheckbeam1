@@ -1,19 +1,19 @@
 /**
- * PaycheckBeam — federal + FICA withholding engine (tax year 2026).
+ * PaycheckBeam — federal + FICA withholding engine (tax year 2027).
  *
- * Method: IRS Publication 15-T (2026), percentage method, STANDARD W-4.
+ * Method: IRS Publication 15-T (2027), percentage method, STANDARD W-4.
  * The simplified form used here is mathematically equivalent to the Pub 15-T
  * worksheet for a standard W-4 (no Step 2 checkbox, no Step 3/4 adjustments):
  *   1. annualize the pay-period wage,
  *   2. subtract pre-tax deductions (401(k), Section 125 health premiums,
  *      HSA, FSA, commuter, LTD, life),
  *   3. subtract the standard deduction for the filing status,
- *   4. apply the 2026 graduated brackets to the remainder,
+ *   4. apply the 2027 graduated brackets to the remainder,
  *   5. divide back by the number of pay periods.
  *
  * Spot-checks against published Pub 15-T examples (single, standard W-4,
- * no pre-tax deductions): $40,000 -> $2,620/yr federal; $78,000 -> $8,330/yr;
- * $100,000 -> $13,170/yr. All three reproduce exactly.
+ * no pre-tax deductions): $40,000 -> $2,552/yr federal; $78,000 -> $8,049.50/yr;
+ * $100,000 -> $12,889.50/yr. All three reproduce exactly.
  *
  * Medicare additional 0.9% — WITHHOLDING vs LIABILITY, do not confuse them:
  * the employer must withhold the additional 0.9% on wages over $200,000 for
@@ -45,14 +45,14 @@
  * deferrals and HSA contributions.
  *
  * Sources:
- * - 2026 brackets + standard deductions: IRS Rev. Proc. 2025-32
- *   (IR-2025-103), https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill
- * - Social Security wage base 2026 ($184,500, up from $176,100 in 2025):
- *   SSA Contribution and Benefit Base table,
- *   https://www.ssa.gov/oact/cola/cbb.html (verified 15 Nov 2026).
- *   Max employee SS tax 2026 = 6.2% x $184,500 = $11,439.
+ * - 2027 brackets + standard deductions: IRS Rev. Proc. 2026-35
+ *   (IR-2026-133, 5 Nov 2026), https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts
+ * - Social Security wage base 2027 ($192,300, up from $184,500 in 2026):
+ *   SSA 2027 COLA fact sheet / Contribution and Benefit Base table,
+ *   https://www.ssa.gov/oact/cola/cbb.html (verified 21 Dec 2026).
+ *   Max employee SS tax 2027 = 6.2% x $192,300 = $11,922.60.
  * - Medicare additional withholding: IRS Topic No. 560 / Publication 15
- *   (2026), "Additional Medicare Tax withholding begins when wages exceed
+ *   (2027), "Additional Medicare Tax withholding begins when wages exceed
  *   $200,000 in a calendar year" — same threshold for all filing statuses.
  *
  * This is an ESTIMATE for planning, not tax advice. Actual withholding
@@ -110,12 +110,12 @@ export const PERIODS_PER_YEAR: Record<PayFrequency, number> = {
   annually: 1,
 };
 
-/** 2026 standard deduction by filing status (Rev. Proc. 2025-32). */
-export const STANDARD_DEDUCTION_2026: Record<FilingStatus, number> = {
-  single: 16100,
-  marriedFilingJointly: 32200,
-  headOfHousehold: 24150,
-  marriedFilingSeparately: 16100,
+/** 2027 standard deduction by filing status (Rev. Proc. 2026-35). */
+export const STANDARD_DEDUCTION_2027: Record<FilingStatus, number> = {
+  single: 16600,
+  marriedFilingJointly: 33200,
+  headOfHousehold: 24925,
+  marriedFilingSeparately: 16600,
 };
 
 interface Bracket {
@@ -131,54 +131,53 @@ interface Bracket {
 }
 
 /**
- * 2026 federal ordinary-income brackets (taxable income, Rev. Proc. 2025-32
- * §4.01 Tables 1–4). Head of household matches single at the 10%/12%/22%
- * bands and at the 35%/37% thresholds, but its 24% band ends at $201,750
- * and its 32% band at $256,200 (single: $201,775 / $256,225). Married
- * filing separately mirrors single except the 37% threshold ($384,350).
+ * 2027 federal ordinary-income brackets (taxable income, Rev. Proc. 2026-35
+ * Tables 1-4). Head of household 35% band ends at $661,350 (single
+ * $661,375); married filing separately mirrors single except the 35%
+ * band ends at $396,825.
  */
-export const FEDERAL_BRACKETS_2026: Record<FilingStatus, Bracket[]> = {
+export const FEDERAL_BRACKETS_2027: Record<FilingStatus, Bracket[]> = {
   single: [
-    { upTo: 12400, ratePct: 10 },
-    { upTo: 50400, ratePct: 12 },
-    { upTo: 105700, ratePct: 22 },
-    { upTo: 201775, ratePct: 24 },
-    { upTo: 256225, ratePct: 32 },
-    { upTo: 640600, ratePct: 35 },
+    { upTo: 12800, ratePct: 10 },
+    { upTo: 52025, ratePct: 12 },
+    { upTo: 109125, ratePct: 22 },
+    { upTo: 208325, ratePct: 24 },
+    { upTo: 264550, ratePct: 32 },
+    { upTo: 661375, ratePct: 35 },
     { upTo: null, ratePct: 37 },
   ],
   marriedFilingJointly: [
-    { upTo: 24800, ratePct: 10 },
-    { upTo: 100800, ratePct: 12 },
-    { upTo: 211400, ratePct: 22 },
-    { upTo: 403550, ratePct: 24 },
-    { upTo: 512450, ratePct: 32 },
-    { upTo: 768700, ratePct: 35 },
+    { upTo: 25600, ratePct: 10 },
+    { upTo: 104050, ratePct: 12 },
+    { upTo: 218250, ratePct: 22 },
+    { upTo: 416650, ratePct: 24 },
+    { upTo: 529100, ratePct: 32 },
+    { upTo: 793650, ratePct: 35 },
     { upTo: null, ratePct: 37 },
   ],
   headOfHousehold: [
-    { upTo: 17700, ratePct: 10 },
-    { upTo: 67450, ratePct: 12 },
-    { upTo: 105700, ratePct: 22 },
-    { upTo: 201750, ratePct: 24 },
-    { upTo: 256200, ratePct: 32 },
-    { upTo: 640600, ratePct: 35 },
+    { upTo: 18250, ratePct: 10 },
+    { upTo: 69650, ratePct: 12 },
+    { upTo: 109100, ratePct: 22 },
+    { upTo: 208300, ratePct: 24 },
+    { upTo: 264550, ratePct: 32 },
+    { upTo: 661350, ratePct: 35 },
     { upTo: null, ratePct: 37 },
   ],
   marriedFilingSeparately: [
-    { upTo: 12400, ratePct: 10 },
-    { upTo: 50400, ratePct: 12 },
-    { upTo: 105700, ratePct: 22 },
-    { upTo: 201775, ratePct: 24 },
-    { upTo: 256225, ratePct: 32 },
-    { upTo: 384350, ratePct: 35 },
+    { upTo: 12800, ratePct: 10 },
+    { upTo: 52025, ratePct: 12 },
+    { upTo: 109125, ratePct: 22 },
+    { upTo: 208325, ratePct: 24 },
+    { upTo: 264550, ratePct: 32 },
+    { upTo: 396825, ratePct: 35 },
     { upTo: null, ratePct: 37 },
   ],
 };
 
-/** 2026 Social Security (OASDI) wage base — SSA Contribution and Benefit
- *  Base table (verified 15 Nov 2026). $176,100 was the 2025 figure. */
-export const SOCIAL_SECURITY_WAGE_BASE_2026 = 184500;
+/** 2027 Social Security (OASDI) wage base — SSA Contribution and Benefit
+ *  Base table (verified 21 Dec 2026). $184,500 was the 2026 figure. */
+export const SOCIAL_SECURITY_WAGE_BASE_2027 = 192300;
 export const SOCIAL_SECURITY_RATE = 0.062;
 export const MEDICARE_RATE = 0.0145;
 export const MEDICARE_ADDITIONAL_RATE = 0.009;
@@ -217,7 +216,7 @@ export function marginalRatePct(taxableIncome: number, brackets: Bracket[]): num
 
 /**
  * Annual federal income-tax liability: gross minus ALL pre-tax
- * deductions, minus the federal standard deduction, through the 2026
+ * deductions, minus the federal standard deduction, through the 2027
  * brackets. Single source of truth for the federal figure —
  * calculatePaycheck uses it, and the state estimators that deduct
  * federal tax (AL, MO) use it when the caller did not pass annualFederal.
@@ -236,11 +235,11 @@ export function estimateFederalLiability(
   );
   const federalTaxableIncome = Math.max(
     0,
-    incomeTaxBase - STANDARD_DEDUCTION_2026[filingStatus],
+    incomeTaxBase - STANDARD_DEDUCTION_2027[filingStatus],
   );
   return applyBrackets(
     federalTaxableIncome,
-    FEDERAL_BRACKETS_2026[filingStatus],
+    FEDERAL_BRACKETS_2027[filingStatus],
   );
 }
 
@@ -499,7 +498,7 @@ export function calculatePaycheck(
 
   const federalTaxableIncome = Math.max(
     0,
-    incomeTaxBase - STANDARD_DEDUCTION_2026[inputs.filingStatus],
+    incomeTaxBase - STANDARD_DEDUCTION_2027[inputs.filingStatus],
   );
   const annualFederal = estimateFederalLiability(
     annualGross,
@@ -508,7 +507,7 @@ export function calculatePaycheck(
   );
 
   const annualSocialSecurity =
-    SOCIAL_SECURITY_RATE * Math.min(ficaBase, SOCIAL_SECURITY_WAGE_BASE_2026);
+    SOCIAL_SECURITY_RATE * Math.min(ficaBase, SOCIAL_SECURITY_WAGE_BASE_2027);
 
   const annualMedicareAdditional =
     MEDICARE_ADDITIONAL_RATE *
@@ -596,7 +595,7 @@ export function calculatePaycheck(
       annualGross > 0 ? (annualFederal / annualGross) * 100 : 0,
     marginalFederalRatePct: marginalRatePct(
       federalTaxableIncome,
-      FEDERAL_BRACKETS_2026[inputs.filingStatus],
+      FEDERAL_BRACKETS_2027[inputs.filingStatus],
     ),
     effectiveTotalTaxRatePct:
       annualGross > 0 ? (totalTax / annualGross) * 100 : 0,

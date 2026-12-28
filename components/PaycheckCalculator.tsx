@@ -472,9 +472,9 @@ export default function PaycheckCalculator({ defaultStateSlug }: Props) {
       pct: pctOfGross(result.annualSocialSecurity),
       kind: "tax",
       note:
-        result.annualSocialSecurity >= 0.062 * 184500 - 0.01 &&
-        annualGross - sec125Annual - hsaAnnual >= 184500
-          ? "Capped at the $184,500 wage base"
+        result.annualSocialSecurity >= 0.062 * 192300 - 0.01 &&
+        annualGross - sec125Annual - hsaAnnual >= 192300
+          ? "Capped at the $192,300 wage base"
           : undefined,
     },
     {
@@ -637,7 +637,7 @@ export default function PaycheckCalculator({ defaultStateSlug }: Props) {
       `${state ? ` in ${state.state}` : ""}. Federal ${formatUSD0(result.annualFederal)}/yr · ` +
       `Social Security + Medicare ${formatUSD0(result.annualSocialSecurity + result.annualMedicare)}/yr · ` +
       `${stateLine}${localLine}${insuranceLine} · Effective total tax ${result.effectiveTotalTaxRatePct.toFixed(1)}%. ` +
-      `Calculated with PaycheckBeam (2026 IRS Pub 15-T). https://paycheckbeam.com`;
+      `Calculated with PaycheckBeam (2027 IRS Pub 15-T). https://paycheckbeam.com`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -1092,7 +1092,7 @@ export default function PaycheckCalculator({ defaultStateSlug }: Props) {
           </div>
 
           <p className="mt-4 text-xs leading-relaxed text-slate-500">
-            Estimates use the 2026 IRS Pub 15-T percentage method with a
+            Estimates use the 2027 IRS Pub 15-T percentage method with a
             standard W-4. State figures are annual-liability estimates, not
             your employer&apos;s exact withholding table.
           </p>
@@ -1169,7 +1169,7 @@ export default function PaycheckCalculator({ defaultStateSlug }: Props) {
                 {stateUnavailable && !result.hohUnsupported && (
                   <div className="mt-4 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
                     <strong>State estimate coming soon.</strong> We are verifying the
-                    official 2026 {state?.state} brackets with the state Department of
+                    official 2027 {state?.state} brackets with the state Department of
                     Revenue. The figures below show federal taxes only — your actual
                     take-home pay will be lower once state withholding is included.
                   </div>
@@ -1321,7 +1321,7 @@ export default function PaycheckCalculator({ defaultStateSlug }: Props) {
                       {result.effectiveTotalTaxRatePct.toFixed(1)}%
                     </span>{" "}
                     · Estimate only — not tax advice. Federal figures: IRS Rev. Proc.
-                    2025-32 / Pub 15-T (2026).
+                    2026-35 / Pub 15-T (2027).
                   </p>
                 </div>
               </>

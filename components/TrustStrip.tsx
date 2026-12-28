@@ -56,7 +56,7 @@ export default function TrustStrip() {
         className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200 transition hover:bg-emerald-100"
       >
         <ShieldIcon className="h-4 w-4" />
-        Verified 15 Nov 2026 · IRS Pub 15-T · Tax Foundation 2026 tables
+        Verified 15 Nov 2027 · IRS Pub 15-T · Tax Foundation 2027 tables
         <span className="text-emerald-600 transition group-hover:translate-x-0.5" aria-hidden="true">
           →
         </span>

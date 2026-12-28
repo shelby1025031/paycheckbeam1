@@ -2,9 +2,9 @@
 
 import { useMemo, useState } from "react";
 
-// 2026 figures — IRS Publication 15 (2026), section 7 (supplemental wages)
+// 2027 figures — IRS Publication 15 (2027), section 7 (supplemental wages)
 // and section 9 (Social Security / Medicare). Refresh every January.
-const SS_WAGE_BASE_2026 = 184500;
+const SS_WAGE_BASE_2027 = 192300;
 const SS_RATE = 0.062;
 const MEDICARE_RATE = 0.0145;
 const ADDL_MEDICARE_RATE = 0.009;
@@ -68,8 +68,8 @@ export default function BonusTaxWidget() {
     const overCap = Math.max(0, b - SUPPLEMENTAL_CAP);
     const federal = (b - overCap) * FLAT_RATE + overCap * OVER_1M_RATE;
 
-    // Social Security only on wages up to the 2026 wage base.
-    const ssTaxable = Math.min(b, Math.max(0, SS_WAGE_BASE_2026 - y));
+    // Social Security only on wages up to the 2027 wage base.
+    const ssTaxable = Math.min(b, Math.max(0, SS_WAGE_BASE_2027 - y));
     const socialSecurity = ssTaxable * SS_RATE;
 
     // Medicare on all of it, plus 0.9% on the part that takes
@@ -117,7 +117,7 @@ export default function BonusTaxWidget() {
   return (
     <div className="mt-6 rounded-2xl border border-blue-600/30 bg-blue-50 p-5">
       <p className="text-sm font-extrabold uppercase tracking-wide text-blue-700">
-        Bonus tax calculator (2026)
+        Bonus tax calculator (2027)
       </p>
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
         <label className="block text-sm font-semibold text-slate-700">
@@ -229,8 +229,8 @@ export default function BonusTaxWidget() {
         </p>
       )}
       <p className="mt-3 text-xs leading-relaxed text-slate-500">
-        Flat-rate method, tax year 2026: federal 22% (37% on supplemental
-        wages over $1 million), Social Security 6.2% up to the $184,500
+        Flat-rate method, tax year 2027: federal 22% (37% on supplemental
+        wages over $1 million), Social Security 6.2% up to the $192,300
         wage base, Medicare 1.45% plus 0.9% on wages over $200,000.
         Assumes the bonus is paid separately, it is your first
         supplemental payment of the year, and no 401(k) or other

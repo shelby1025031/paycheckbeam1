@@ -8,11 +8,11 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Paycheck Calculator & Take-Home Pay by State (2026)`,
+    default: `${SITE_NAME} — Paycheck Calculator & Take-Home Pay by State (2027)`,
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Free paycheck calculator for 2026. See your take-home pay after federal, Social Security, Medicare, and state taxes — for every state, with the official 2026 IRS withholding tables.",
+    "Free paycheck calculator for 2027. See your take-home pay after federal, Social Security, Medicare, and state taxes — for every state, with the official 2027 IRS withholding tables.",
   icons: {
     icon: [
       { url: "/icon", type: "image/png", sizes: "512x512" },
@@ -27,23 +27,23 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — Paycheck Calculator & Take-Home Pay by State (2026)`,
+    title: `${SITE_NAME} — Paycheck Calculator & Take-Home Pay by State (2027)`,
     description:
-      "Free 2026 paycheck calculator. Federal, FICA, and state withholding for all 50 states — see your real take-home pay in seconds.",
+      "Free 2027 paycheck calculator. Federal, FICA, and state withholding for all 50 states — see your real take-home pay in seconds.",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} — Paycheck Calculator & Take-Home Pay by State (2026)`,
+        alt: `${SITE_NAME} — Paycheck Calculator & Take-Home Pay by State (2027)`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — Paycheck Calculator & Take-Home Pay by State (2026)`,
+    title: `${SITE_NAME} — Paycheck Calculator & Take-Home Pay by State (2027)`,
     description:
-      "Free 2026 paycheck calculator. Federal, FICA, and state withholding for all 50 states — see your real take-home pay in seconds.",
+      "Free 2027 paycheck calculator. Federal, FICA, and state withholding for all 50 states — see your real take-home pay in seconds.",
   },
 };
 
@@ -65,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   Know what you actually take home.
                 </p>
                 <p className="mt-1 text-sm text-slate-400">
-                  Free 2026 paycheck calculator — federal, FICA, and state tax for
+                  Free 2027 paycheck calculator — federal, FICA, and state tax for
                   all 50 states. No sign-up, nothing leaves your browser.
                 </p>
               </div>
@@ -87,7 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-slate-400">
                   Free paycheck and take-home pay calculator for all 50 states,
-                  using the official 2026 federal withholding tables.
+                  using the official 2027 federal withholding tables.
                 </p>
               </div>
               <div>
@@ -163,10 +163,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
             <div className="mt-12 border-t border-white/10 pt-6 text-xs leading-relaxed text-slate-400">
               <p>
-                © 2026 PaycheckBeam. All rights reserved. PaycheckBeam provides
+                © 2027 PaycheckBeam. All rights reserved. PaycheckBeam provides
                 estimates for informational purposes only and is not tax, legal, or
-                financial advice. Federal figures follow IRS Publication 15-T (2026)
-                and Rev. Proc. 2025-32; state figures follow each state&apos;s
+                financial advice. Federal figures follow IRS Publication 15-T (2027)
+                and Rev. Proc. 2026-35; state figures follow each state&apos;s
                 Department of Revenue. Your actual paycheck depends on your W-4,
                 employer payroll setup, and local taxes.
               </p>

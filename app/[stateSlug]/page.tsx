@@ -5,7 +5,7 @@ import PaycheckCalculator from "@/components/PaycheckCalculator";
 import FaqAccordion, { type FaqItem } from "@/components/FaqAccordion";
 import {
   ALL_STATE_SLUGS,
-  NYC_BRACKETS_2026,
+  NYC_BRACKETS_2027,
   NYC_SCHOOL_TAX_CREDIT,
   NYC_SCHOOL_TAX_CREDIT_INCOME_LIMIT,
   STATE_INSURANCE_PROGRAMS,
@@ -81,7 +81,7 @@ function BracketTable({
   );
 }
 
-/** Key 2026 figures for a state with an income tax — every number from
+/** Key 2027 figures for a state with an income tax — every number from
  *  lib/stateTaxData.ts, nothing invented. */
 function KeyFigures({ state }: { state: StateTaxInfo }) {
   const rows: { label: string; value: string }[] = [];
@@ -127,12 +127,12 @@ function KeyFigures({ state }: { state: StateTaxInfo }) {
   return (
     <div className="mt-8 max-w-3xl">
       <h3 className="text-base font-bold text-slate-900">
-        {state.state} 2026 at a glance
+        {state.state} 2027 at a glance
       </h3>
       <div className="mt-3 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
         <table className="w-full text-sm">
           <caption className="sr-only">
-            {state.state} 2026 key tax figures
+            {state.state} 2027 key tax figures
           </caption>
           <tbody>
             {rows.map((r, i) => (
@@ -164,7 +164,7 @@ function CheckIcon({ className }: { className?: string }) {
 }
 
 /** One-line comparison of this state's tax vs California's, on a $75,000
- *  single-filer salary — computed from the verified 2026 tables, never
+ *  single-filer salary — computed from the verified 2027 tables, never
  *  invented. */
 function CaliforniaComparison({ state }: { state: StateTaxInfo }) {
   const noDeductions = { k401Annual: 0, sec125Annual: 0, hsaAnnual: 0 };
@@ -237,7 +237,7 @@ function CaliforniaComparison({ state }: { state: StateTaxInfo }) {
     <div className="mt-6 max-w-2xl rounded-2xl bg-white/10 px-4 py-3.5 text-sm leading-relaxed text-slate-200 ring-1 ring-white/15">
       {line}
       <span className="mt-1 block text-xs text-slate-400">
-        Single filer, $75,000 salary, 2026 rates.
+        Single filer, $75,000 salary, 2027 rates.
       </span>
     </div>
   );
@@ -306,7 +306,7 @@ function DeductionTreatment({ state }: { state: StateTaxInfo }) {
   );
 }
 
-/** New York City + Yonkers detail, from NYC_BRACKETS_2026 and the NYC
+/** New York City + Yonkers detail, from NYC_BRACKETS_2027 and the NYC
  *  school-tax-credit / Yonkers-surcharge constants. Rendered only on the
  *  New York page. */
 function NycDetail() {
@@ -324,12 +324,12 @@ function NycDetail() {
         above.
       </p>
       <BracketTable
-        title="NYC 2026 brackets (single filer)"
-        brackets={NYC_BRACKETS_2026.single}
+        title="NYC 2027 brackets (single filer)"
+        brackets={NYC_BRACKETS_2027.single}
       />
       <BracketTable
-        title="NYC 2026 brackets (married filing jointly)"
-        brackets={NYC_BRACKETS_2026.marriedFilingJointly}
+        title="NYC 2027 brackets (married filing jointly)"
+        brackets={NYC_BRACKETS_2027.marriedFilingJointly}
       />
       <p className="mt-3 text-sm leading-relaxed text-slate-600">
         Married filing separately uses the same NYC schedule as single filers.
@@ -360,17 +360,17 @@ function buildStateFaqs(state: StateTaxInfo): FaqItem[] {
   if (state.structure === "none") {
     faqs.push({
       q: `Does ${state.state} have a state income tax?`,
-      a: `No. ${state.state} has no state income tax on wages in 2026, so nothing is withheld for state income tax. Federal income tax, Social Security and Medicare still apply.`,
+      a: `No. ${state.state} has no state income tax on wages in 2027, so nothing is withheld for state income tax. Federal income tax, Social Security and Medicare still apply.`,
     });
   } else if (state.structure === "flat" && state.flatRatePct !== null) {
     faqs.push({
       q: `Does ${state.state} have a state income tax?`,
-      a: `Yes. ${state.state} taxes income at a single flat rate of ${state.flatRatePct}% in 2026 — every dollar of taxable income is taxed at that rate, after the standard deduction.`,
+      a: `Yes. ${state.state} taxes income at a single flat rate of ${state.flatRatePct}% in 2027 — every dollar of taxable income is taxed at that rate, after the standard deduction.`,
     });
   } else if (state.structure === "graduated" && state.brackets) {
     faqs.push({
       q: `Does ${state.state} have a state income tax?`,
-      a: `Yes. ${state.state} taxes income on a graduated scale in 2026, from ${state.brackets[0].ratePct}% up to a top rate of ${topRatePct(state)}%. Only the dollars inside each bracket are taxed at that bracket's rate.`,
+      a: `Yes. ${state.state} taxes income on a graduated scale in 2027, from ${state.brackets[0].ratePct}% up to a top rate of ${topRatePct(state)}%. Only the dollars inside each bracket are taxed at that bracket's rate.`,
     });
   }
 
@@ -385,11 +385,11 @@ function buildStateFaqs(state: StateTaxInfo): FaqItem[] {
     state.slug === "utah-paycheck-calculator"
   ) {
     faqs.push({
-      q: `What is the standard deduction in ${state.state} in 2026?`,
+      q: `What is the standard deduction in ${state.state} in 2027?`,
       a: `Utah has no standard deduction as a dollar amount. Instead it gives a nonrefundable credit of ${usd(state.creditSingle)} for single filers (${state.creditMfj !== null ? usd(state.creditMfj) : "—"} joint) — 6% of the federal standard deduction — subtracted after the ${state.flatRatePct}% rate is applied.`,
     });
   } else if (state.standardDeductionSingle !== null) {
-    let a = `The ${state.state} standard deduction in 2026 is ${usd(state.standardDeductionSingle)} for single filers and ${state.standardDeductionMfj !== null ? usd(state.standardDeductionMfj) : "—"} for married filing jointly.`;
+    let a = `The ${state.state} standard deduction in 2027 is ${usd(state.standardDeductionSingle)} for single filers and ${state.standardDeductionMfj !== null ? usd(state.standardDeductionMfj) : "—"} for married filing jointly.`;
     if (state.exemptionSingle !== null) {
       a += ` A further ${usd(state.exemptionSingle)} personal exemption also applies (single; ${state.exemptionMfj !== null ? usd(state.exemptionMfj) : "—"} joint).`;
     }
@@ -397,12 +397,12 @@ function buildStateFaqs(state: StateTaxInfo): FaqItem[] {
       a += ` A nonrefundable credit of ${usd(state.creditSingle)} (single; ${state.creditMfj !== null ? usd(state.creditMfj) : "—"} joint) is subtracted after the rate is applied.`;
     }
     faqs.push({
-      q: `What is the standard deduction in ${state.state} in 2026?`,
+      q: `What is the standard deduction in ${state.state} in 2027?`,
       a,
     });
   } else if (state.standardDeductionSingle === 0) {
     faqs.push({
-      q: `What is the standard deduction in ${state.state} in 2026?`,
+      q: `What is the standard deduction in ${state.state} in 2027?`,
       a: `${state.state} has no standard deduction or personal exemption — the ${state.flatRatePct !== null ? `${state.flatRatePct}% ` : ""}rate applies from the first dollar of taxable wages.`,
     });
   }
@@ -447,7 +447,7 @@ function buildStateFaqs(state: StateTaxInfo): FaqItem[] {
       a:
         state.structure === "none"
           ? `$0 — ${state.state} has no state income tax.`
-          : `About ${formatUSD0(example)} a year in state tax, as a single filer with no pre-tax deductions at 2026 rates. That is an estimate: your employer's withholding tables and any credits or phaseouts can move it by a few dollars.${state.slug === "new-york-paycheck-calculator" ? " (Before any New York City or Yonkers local tax.)" : ""}`,
+          : `About ${formatUSD0(example)} a year in state tax, as a single filer with no pre-tax deductions at 2027 rates. That is an estimate: your employer's withholding tables and any credits or phaseouts can move it by a few dollars.${state.slug === "new-york-paycheck-calculator" ? " (Before any New York City or Yonkers local tax.)" : ""}`,
     });
   }
 
@@ -492,13 +492,13 @@ export async function generateMetadata({
   const { stateSlug } = await params;
   const state = getStateBySlug(stateSlug);
   if (!state) return {};
-  const title = `${state.state} Paycheck Calculator — Take-Home Pay in ${state.state} (2026)`;
+  const title = `${state.state} Paycheck Calculator — Take-Home Pay in ${state.state} (2027)`;
   const description =
     state.structure === "none"
-      ? `Free ${state.state} paycheck calculator for 2026. ${state.state} has no state income tax — see your take-home pay after federal, Social Security, and Medicare.`
+      ? `Free ${state.state} paycheck calculator for 2027. ${state.state} has no state income tax — see your take-home pay after federal, Social Security, and Medicare.`
       : state.structure === "flat" && state.flatRatePct !== null
-        ? `Free ${state.state} paycheck calculator for 2026. ${state.state} taxes income at a flat ${state.flatRatePct}% — see your take-home pay after federal, FICA, and state tax.`
-        : `Free ${state.state} paycheck calculator for 2026. See your take-home pay after federal, Social Security, Medicare, and ${state.state} state tax.`;
+        ? `Free ${state.state} paycheck calculator for 2027. ${state.state} taxes income at a flat ${state.flatRatePct}% — see your take-home pay after federal, FICA, and state tax.`
+        : `Free ${state.state} paycheck calculator for 2027. See your take-home pay after federal, Social Security, Medicare, and ${state.state} state tax.`;
   return {
     title,
     description,
@@ -598,7 +598,7 @@ export default async function StatePage({
         </span>
         <div className="relative mx-auto max-w-6xl px-4 pb-28 pt-12 sm:px-6 sm:pt-16">
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-beam-300">
-            {state.state} · 2026
+            {state.state} · 2027
           </p>
           <div className="mt-4">
             <StateBadge state={state} />
@@ -613,7 +613,7 @@ export default async function StatePage({
 
           {!state.verified && (
             <div className="mt-6 max-w-3xl rounded-2xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm leading-relaxed text-amber-200">
-              <strong>2026 {state.state} tables being verified.</strong> The
+              <strong>2027 {state.state} tables being verified.</strong> The
               calculator below shows your federal withholding and take-home pay
               before state tax. We publish state numbers only after confirming
               them with the {state.state} Department of Revenue — no guessed
@@ -634,12 +634,12 @@ export default async function StatePage({
           How it works
         </p>
         <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-          How {state.state} income tax works in 2026
+          How {state.state} income tax works in 2027
         </h2>
 
         {state.structure === "none" && (
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-600">
-            {state.state} has no state income tax on wages in 2026. There are
+            {state.state} has no state income tax on wages in 2027. There are
             no state brackets, no state standard deduction and no state
             withholding line on your paycheck.
           </p>
@@ -647,14 +647,14 @@ export default async function StatePage({
         {state.structure === "flat" && state.flatRatePct !== null && (
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-600">
             {state.state} taxes income at a single flat rate of{" "}
-            {state.flatRatePct}% in 2026. Every dollar of taxable income is
+            {state.flatRatePct}% in 2027. Every dollar of taxable income is
             taxed at that same rate — there are no brackets to climb and no
             marginal-rate surprises as your pay rises.
           </p>
         )}
         {state.structure === "graduated" && state.brackets && (
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-600">
-            {state.state} taxes income on a graduated scale in 2026:{" "}
+            {state.state} taxes income on a graduated scale in 2027:{" "}
             {state.brackets.length} brackets, from {state.brackets[0].ratePct}%
             on the first dollars of taxable income up to a top rate of{" "}
             {topRatePct(state)}%. Only the dollars inside each bracket are
@@ -690,13 +690,13 @@ export default async function StatePage({
         {state.structure === "graduated" && singleBrackets && (
           <>
             <BracketTable
-              title={`${state.state} 2026 brackets (single filer)`}
+              title={`${state.state} 2027 brackets (single filer)`}
               brackets={singleBrackets}
             />
             {mfjBrackets && (
               <>
                 <BracketTable
-                  title={`${state.state} 2026 brackets (married filing jointly)`}
+                  title={`${state.state} 2027 brackets (married filing jointly)`}
                   brackets={mfjBrackets}
                 />
                 <p className="mt-2 max-w-3xl text-xs leading-relaxed text-slate-500">
@@ -730,7 +730,7 @@ export default async function StatePage({
               No state withholding in {state.state}.{" "}
             </strong>
             Your paycheck still has federal income tax, Social Security (6.2% up
-            to $184,500 in 2026), and Medicare (1.45% plus 0.9% over $200,000)
+            to $192,300 in 2027), and Medicare (1.45% plus 0.9% over $200,000)
             withheld — those are federal and apply in every state.
           </div>
         )}
@@ -754,7 +754,7 @@ export default async function StatePage({
         {programs.length > 0 && (
           <div className="mt-10 max-w-3xl">
             <h3 className="text-base font-bold text-slate-900">
-              State payroll programs in {state.state} (2026)
+              State payroll programs in {state.state} (2027)
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               These are mandatory employee payroll deductions, separate from

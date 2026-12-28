@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "PaycheckBeam — Paycheck Calculator & Take-Home Pay by State (2026)";
+export const alt = "PaycheckBeam — Paycheck Calculator & Take-Home Pay by State (2027)";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,7 +24,7 @@ export default async function Image() {
         }}
       >
         <div style={{ fontSize: 28, color: "#2563eb", fontWeight: "bold", marginBottom: 20 }}>
-          PaycheckBeam — Paycheck Calculator (2026)
+          PaycheckBeam — Paycheck Calculator (2027)
         </div>
         <div
           style={{
@@ -43,7 +43,7 @@ export default async function Image() {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 24, color: "#64748b" }}>Data source</div>
-            <div style={{ fontSize: 46, fontWeight: "bold" }}>2026 IRS tables</div>
+            <div style={{ fontSize: 46, fontWeight: "bold" }}>2027 IRS tables</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 24, color: "#64748b" }}>Cost</div>

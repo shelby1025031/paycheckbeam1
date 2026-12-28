@@ -33,7 +33,7 @@ import {
   estimateStateInsurance,
   estimateStateWithholding,
   getStateBySlug,
-  NYC_BRACKETS_2026,
+  NYC_BRACKETS_2027,
   type StateBracket,
 } from "@/lib/stateTaxData";
 
@@ -847,7 +847,7 @@ function NewYorkContent() {
   const nyTaxable60 = stateTaxableIncome(nySlug, 60000);
   const ny60state = examplePaycheck(nySlug, 60000, "none");
   const ny60nyc = examplePaycheck(nySlug, 60000, "nyc");
-  const nycBeforeCredit = applyBrackets(nyTaxable60, NYC_BRACKETS_2026.single);
+  const nycBeforeCredit = applyBrackets(nyTaxable60, NYC_BRACKETS_2027.single);
   const nycSchoolCredit =
     ny60nyc.annualLocal === null ? null : nycBeforeCredit - ny60nyc.annualLocal;
   return (
@@ -885,7 +885,7 @@ function NewYorkContent() {
         <Para>
           The $60,000 state row in detail: {bracketDetailText(nySlug, 60000, nyBrackets)}; total{" "}
           {formatUSD(applyBrackets(nyTaxable60, nyBrackets))}. The NYC row:{" "}
-          {bracketDetailText(nySlug, 60000, NYC_BRACKETS_2026.single)}; total{" "}
+          {bracketDetailText(nySlug, 60000, NYC_BRACKETS_2027.single)}; total{" "}
           {formatUSD(nycBeforeCredit)}, minus the {formatAmountOrUnavailable(nycSchoolCredit)} fixed
           school tax credit = {formatAmountOrUnavailable(ny60nyc.annualLocal)}. A New York City resident earning
           $60,000 therefore pays {formatAmountOrUnavailable(ny60state.annualState)} state plus{" "}
@@ -1151,7 +1151,7 @@ const EX_NYC_SCHOOL_CREDIT_60: number | null =
     ? null
     : applyBrackets(
         stateTaxableIncome("new-york-paycheck-calculator", 60000),
-        NYC_BRACKETS_2026.single,
+        NYC_BRACKETS_2027.single,
       ) - EX_NY_60_NYC.annualLocal;
 
 /* ------------------------------------------------------------------ */
